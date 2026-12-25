@@ -34,7 +34,7 @@ DOMAIN-SUFFIX,imasdk.googleapis.com,REJECT
 DOMAIN-SUFFIX,aniview.com,REJECT
 
 [Script]
-http-response ^https://(www\.mens1069\.com|miixdrop\.st|mxdrop\.st|mixdrop\.st|vidhigh-embed\.com|vidhigh-player\.com|streamtape\.com)/(?!.*\.(?:jpg|jpeg|png|gif|webp|js|css|m3u8|ts)(?:\?.*)?$).* script-path=https://cdn.jsdelivr.net/gh/Biiike/quguanggao@cdeaf05f2cdcecd9b0b78fb6c66e979fe1dc6fcf/popunder_clean.js, requires-body=true, timeout=10, tag=popunder-clean
+http-response ^https://(www\.mens1069\.com|miixdrop\.st|mxdrop\.st|mixdrop\.st|vidhigh-embed\.com|vidhigh-player\.com|vidhigh-stream\.com|streamtape\.com)/(?!.*\.(?:jpg|jpeg|png|gif|webp|js|css|m3u8|ts)(?:\?.*)?$).* script-path=https://cdn.jsdelivr.net/gh/Biiike/quguanggao@cdeaf05f2cdcecd9b0b78fb6c66e979fe1dc6fcf/popunder_clean.js, requires-body=true, timeout=10, tag=popunder-clean
 
 [MITM]
-hostname = %APPEND% www.mens1069.com, miixdrop.st, mxdrop.st, mixdrop.st, vidhigh-embed.com, vidhigh-player.com, streamtape.com
+hostname = %APPEND% www.mens1069.com, miixdrop.st, mxdrop.st, mixdrop.st, vidhigh-embed.com, vidhigh-player.com, vidhigh-stream.com, streamtape.com
