@@ -1,0 +1,30 @@
+#!name=去广告
+
+[Rule]
+DOMAIN-SUFFIX,streamtape.com,兜底后备策略
+DOMAIN-SUFFIX,avhnufwzao.in,REJECT
+DOMAIN-SUFFIX,xexprlmll.com,REJECT
+DOMAIN-SUFFIX,kqulinyfwbkyef.com,REJECT
+DOMAIN-SUFFIX,ladyoffices.com,REJECT
+DOMAIN-SUFFIX,sellonolon.com,REJECT
+DOMAIN-SUFFIX,sufae.com,REJECT
+DOMAIN-SUFFIX,pemsrv.com,REJECT
+DOMAIN-SUFFIX,magsrv.com,REJECT
+DOMAIN-SUFFIX,juicyads.com,REJECT
+DOMAIN-SUFFIX,jads.co,REJECT
+DOMAIN-SUFFIX,mdstats.info,REJECT
+DOMAIN-SUFFIX,nectsideaments.com,REJECT
+DOMAIN-SUFFIX,xadsmart.com,REJECT
+DOMAIN-SUFFIX,endlesshandbaglinked.com,REJECT
+DOMAIN-SUFFIX,tsyndicate.com,REJECT
+DOMAIN-SUFFIX,probablerace.com,REJECT
+DOMAIN-SUFFIX,dadgah.org,REJECT
+DOMAIN-SUFFIX,stchpads.co,REJECT
+
+DOMAIN-SUFFIX,shottervills.com,REJECT
+
+[Script]
+http-response ^https://(www\.mens1069\.com|miixdrop\.st|mxdrop\.st|mixdrop\.st|vidhigh-embed\.com|vidhigh-player\.com|streamtape\.com)/(?!.*\.(?:jpg|jpeg|png|gif|webp|js|css|mp4|m3u8|ts)(?:\?.*)?$).* script-path=https://raw.githack.com/Biiike/quguanggao/main/mens1069_popunder.js, requires-body=true, timeout=10, tag=mens1069-popunder
+
+[MITM]
+hostname = %APPEND% www.mens1069.com, miixdrop.st, mxdrop.st, mixdrop.st, vidhigh-embed.com, vidhigh-player.com, streamtape.com
