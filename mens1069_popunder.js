@@ -1,10 +1,12 @@
-let body = $response.body || "";
 const ct = ($response.headers["Content-Type"] || $response.headers["content-type"] || "");
-if (ct.indexOf("text/html") !== -1 && body) {
+if (ct.indexOf("text/html") === -1) {
+  $done({});
+} else {
+  let body = $response.body || "";
   const adRe = /popMagic|pop1stp|popunder|PopAds|exoclick|juicyads|magsrv|pemsrv|sellonolon|sufae|tsyndicate|endlesshandbaglinked|jads\.co|adsterra|probablerace/i;
   body = body.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, (m) => adRe.test(m) ? "" : m);
   const guard = `<script>(function(){var ok=/(^|\\.)(mens1069\\.com|miixdrop\\.st|mixdrop\\.co|mxcontent\\.net|earnvids\\.com|vidhigh-embed\\.com|vidhigh-player\\.com|vidhigh-stream\\.com|streamtape\\.com|tapecontent\\.net)$/;function allowed(u){try{return ok.test(new URL(u,location.href).hostname);}catch(e){return false;}}var o=window.open;window.open=function(u){return allowed(u)?o.apply(window,arguments):null;};document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(a&&!allowed(a.href)){e.preventDefault();e.stopPropagation();}},true);document.addEventListener('submit',function(e){var f=e.target;if(f&&f.action&&!allowed(f.action)){e.preventDefault();e.stopPropagation();}},true);})();</script>`;
   if (body.indexOf("</head>") !== -1) body = body.replace("</head>", guard + "</head>");
   else body = guard + body;
+  $done({ body });
 }
-$done({ body });
