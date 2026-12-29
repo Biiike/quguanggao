@@ -1,0 +1,7 @@
+#!name=识货去广告
+
+[Rule]
+URL-REGEX,^https://sh-gateway\.shihuo\.cn/v4/services/sh-adapi/,REJECT
+
+[MITM]
+hostname = %APPEND% sh-gateway.shihuocdn.cn, sh-gateway.shihuo.cn
