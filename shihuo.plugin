@@ -2,6 +2,10 @@
 
 [Rule]
 URL-REGEX,^https://sh-gateway\.shihuo\.cn/v4/services/sh-adapi/,REJECT
+URL-REGEX,^https://sh-gateway\.shihuo\.cn/v4/services/sh-applicationapi/floatWindow,REJECT
+URL-REGEX,^https://sh-gateway\.shihuo\.cn/v4/services/sh-message/popup/,REJECT
+URL-REGEX,^https://sh-gateway\.shihuo\.cn/v4/services/sh-appapi/popup/,REJECT
+URL-REGEX,^https://sh-gateway\.shihuo\.cn/v3/apps/app_swoole_personal/operation/,REJECT
 
 [MITM]
 hostname = %APPEND% sh-gateway.shihuocdn.cn, sh-gateway.shihuo.cn
